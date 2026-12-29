@@ -93,7 +93,7 @@ Leave those as they are: this repository contains the headers for Tick & Volume 
 |---|---|
 | `Include/AZ-INVEST/SDK/` | Client library and helper classes |
 | `Include/AZ-INVEST/CustomBarConfig.mqh` | Product and edition selection (`#define` ladder) |
-| `Indicators/TickChart/` | 64 indicators ported to the custom chart |
+| `Indicators/Tick Chart/` | 64 indicators ported to the custom chart |
 | `Experts/` | Three EAs — one example, two ready to trade |
 
 Each directory mirrors its counterpart under `MQL5/`, which is why the install step is a straight
@@ -139,7 +139,7 @@ indicator's inputs itself.
 
 ## Porting a standard MT5 indicator
 
-The indicators in `Indicators/TickChart/` all follow one pattern, applied consistently, and the
+The indicators in `Indicators/Tick Chart/` all follow one pattern, applied consistently, and the
 same pattern applies to any standard MT5 indicator. `RSI.mq5` is the reference implementation and
 carries the steps as comments.
 
@@ -151,7 +151,7 @@ There is no macOS or Linux MQL5 compiler.
 Check [Selecting your edition](#selecting-your-edition) before your first build.
 
 **This repository contains sources only.** Compiled `.ex5` files are not committed — continuous
-integration compiles every source in `Experts/` and `Indicators/TickChart/` on each push and pull
+integration compiles every source in `Experts/` and `Indicators/Tick Chart/` on each push and pull
 request, once per edition, failing on any error or warning, and attaches the binaries to each
 [release](https://github.com/9nix6/X-Tick-Chart/releases). A release archive's binaries are therefore always built from exactly
 the sources beside them.
@@ -169,7 +169,7 @@ indicator name, which is what [Selecting your edition](#selecting-your-edition) 
 ## License
 
 Released under the [GNU General Public License v3](LICENSE). Individual indicators under
-`Indicators/TickChart/` are third-party sources carrying their own licences — check a file's own
+`Indicators/Tick Chart/` are third-party sources carrying their own licences — check a file's own
 header before redistributing or relicensing it.
 
 ## Disclaimer

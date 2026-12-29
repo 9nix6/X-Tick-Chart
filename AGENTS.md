@@ -14,7 +14,7 @@ here. What lives here is everything that *consumes* those bars:
 | Bar engine (closed source) | not in this repo | builds the bars, publishes them as indicator buffers |
 | Buffer-reading client library | `Include/AZ-INVEST/SDK/VolumeBarChart.mqh` | class `TickChart`: `iCustom()` handle + `CopyBuffer()` wrappers |
 | Indicator-porting shim | `Include/AZ-INVEST/SDK/VolumeChartIndicator.mqh` | makes an ordinary MT5 indicator calculate on the custom chart's OHLC |
-| 64 ported indicators | `Indicators/TickChart/` | stock/community MT5 indicators patched through that shim |
+| 64 ported indicators | `Indicators/Tick Chart/` | stock/community MT5 indicators patched through that shim |
 | EAs | `Experts/` | robots trading off the custom bars |
 
 ## Shared code — where the source of truth is
@@ -27,7 +27,7 @@ as `../Median-and-Turbo-Renko-indicator-bundle`); change shared files there firs
 |---|---|
 | `Include/AZ-INVEST/SDK/` — `CommonSettings`, `CustomChartInputs`, `CustomChartInputsBR`, `CustomChartSettingsBase`, `ICustomChartSettings`, `Normailze`, `RSI`, `TimeControl`, `TradeFunctions`, `TradeManager`, `TradingChecks`, `HistoryHandler`, `IndicatorAccess` | **byte-identical** to the bundle |
 | `Include/Double.mqh`, `Include/smoothalgorithms.mqh`, `Include/IncOnRingBuffer/` | byte-identical (vendored third-party) |
-| `Indicators/TickChart/*.mq5` | byte-identical to the bundle's `Indicators/MedianRenko/` — they only talk to the global `customChartIndicator`, so they are product-agnostic |
+| `Indicators/Tick Chart/*.mq5` | byte-identical to the bundle's `Indicators/MedianRenko/` — they only talk to the global `customChartIndicator`, so they are product-agnostic |
 | `Include/AZ-INVEST/CustomBarConfig.mqh` | the bundle's file with `VOLUMECHART_LICENSE` selected instead of `ULTIMATE_RENKO_LICENSE` |
 | `Experts/2MA_Cross.mq5`, `PriceMA_Cross.mq5` | the bundle's files with `EA_ON_TICK_VOLUME_CHART` selected instead of `EA_ON_RENKO` |
 | `tools/`, `.github/workflows/mql-build.yml` | the bundle's, with folder names and release text adapted |
