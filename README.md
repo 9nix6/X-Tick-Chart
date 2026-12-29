@@ -166,6 +166,16 @@ the sources beside them.
 Both MT5 editions are the same engine and both work with this SDK — they differ only in the
 indicator name, which is what [Selecting your edition](#selecting-your-edition) is about.
 
+## Related SDKs
+
+The same SDK is published for each custom chart type. The shared headers and the 64 ported indicators are maintained in the [Median & Turbo Renko SDK](https://github.com/9nix6/Median-and-Turbo-Renko-indicator-bundle); the other repositories take them from it.
+
+| Repository | Chart type |
+|---|---|
+| [Median & Turbo Renko SDK](https://github.com/9nix6/Median-and-Turbo-Renko-indicator-bundle) | Renko charts. Also where the shared headers and the 64 ported indicators are maintained. |
+| [Range Bars Charting SDK](https://github.com/9nix6/Range-Bars-Charting) | Range bar charts. |
+| [Seconds Timeframe Chart SDK](https://github.com/9nix6/Seconds-timeframe-chart) | Seconds timeframe charts. |
+
 ## License
 
 Released under the [GNU General Public License v3](LICENSE). Individual indicators under
