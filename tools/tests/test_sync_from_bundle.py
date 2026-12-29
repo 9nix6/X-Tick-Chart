@@ -29,6 +29,7 @@ SHIM = """\
 input bool UseOnRenkoChart = true; // Use this indicator on Renko chart handle
 
 //#define DEVELOPER_VERSION
+#include <AZ-INVEST/ChartOwnership.mqh>
 #include <AZ-INVEST/SDK/MedianRenko.mqh>
 
 class MedianRenkoIndicator
@@ -47,7 +48,7 @@ MedianRenkoIndicator::MedianRenkoIndicator()
 
 bool MedianRenkoIndicator::OnCalculate(const int _rates_total,const int _prev_calculated, const datetime &_Time[], const double &_Close[])
 {
-      ChartSetSymbolPeriod(ChartID(), _Symbol, _Period); // try to force reload
+      ReloadChartIfOwn(ChartID(), _Symbol, _Period); // try to force reload
    int copied = CopyBuffer(handle,RENKO_OPEN,start,count,temp);
    return false;
 }
@@ -102,7 +103,7 @@ class TransformShim(unittest.TestCase):
         self.assertNotIn("RENKO", code)
 
     def test_the_reload_is_guarded(self):
-        """An iCustom() instance must not switch the caller's chart."""
+        """An iCustom() instance must not switch the caller's chart. The guard comes from the bundle."""
         self.assertIn("ReloadChartIfOwn(ChartID(), _Symbol, _Period);", self.out)
         self.assertNotIn("ChartSetSymbolPeriod(", self.out)
         self.assertIn("#include <AZ-INVEST/ChartOwnership.mqh>", self.out)
@@ -121,10 +122,10 @@ class TransformShim(unittest.TestCase):
 
     def test_a_missing_anchor_stops_generation(self):
         """A bundle refactor must fail loudly, not emit a half-renamed file."""
-        broken = SHIM.replace("// try to force reload", "// reload")
+        broken = SHIM.replace("//#define DEVELOPER_VERSION\n", "")
         with self.assertRaises(self.m.ShapeChanged) as caught:
             self.m.transform_shim(broken)
-        self.assertIn("guarded reload", str(caught.exception))
+        self.assertIn("generated notice", str(caught.exception))
 
     def test_a_rename_that_no_longer_occurs_stops_generation(self):
         with self.assertRaises(self.m.ShapeChanged):
