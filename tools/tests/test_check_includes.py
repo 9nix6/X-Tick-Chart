@@ -131,7 +131,7 @@ class TheRepositoryItself(unittest.TestCase):
     def test_tradehistory_includes_double_at_the_root(self):
         """The specific regression: the header ships at Include/Double.mqh, and
         every other consumer in both repos includes it without a prefix."""
-        source = REPO_ROOT / "Indicators" / "TickChart" / "TradeHistory.mq5"
+        source = REPO_ROOT / "Indicators" / "Tick Chart" / "TradeHistory.mq5"
         text = self.m.read_source(source)
         self.assertIn("#include <Double.mqh>", text)
         self.assertNotIn("AZ-INVEST/Double.mqh", text)

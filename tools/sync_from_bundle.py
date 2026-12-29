@@ -45,7 +45,7 @@ BUNDLE_COMMIT = "69bcc9e6a6437dbf7aa0d7a77d40069cd8d6e02c"
 
 # Everything that differs between the sibling repositories is in this block.
 PRODUCT = {
-    "indicators_dir": "TickChart",                    # Indicators/<this>/
+    "indicators_dir": "Tick Chart",                   # Indicators/<this>/ (the installer's folder name)
     "license_define": "VOLUMECHART_LICENSE",          # CustomBarConfig.mqh
     "ea_define": "EA_ON_TICK_VOLUME_CHART",           # 2MA_Cross / PriceMA_Cross
     "shim": "VolumeChartIndicator",                   # class and file name of the shim

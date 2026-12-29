@@ -188,7 +188,7 @@ jobs:
             # exist creates a FILE named after the destination instead of a
             # directory. That silently staged zero Experts on the first run, so
             # each destination is created explicitly first.
-            foreach ($dir in @("Indicators\TickChart", "Experts")) {
+            foreach ($dir in @("Indicators\Tick Chart", "Experts")) {
               $target = Join-Path $mql5 $dir
               if (Test-Path $target) { Remove-Item $target -Recurse -Force }
               New-Item -ItemType Directory -Path $target -Force | Out-Null
@@ -203,7 +203,7 @@ jobs:
               if (Test-Path $stale) { Remove-Item $stale -Recurse -Force }
             }
             Copy-Item -Path "Include\*" -Destination (Join-Path $mql5 "Include") -Recurse -Force
-            Copy-Item -Path "Indicators\TickChart\*" -Destination (Join-Path $mql5 "Indicators\TickChart") -Recurse -Force
+            Copy-Item -Path "Indicators\Tick Chart\*" -Destination (Join-Path $mql5 "Indicators\Tick Chart") -Recurse -Force
             Copy-Item -Path "Experts\*" -Destination (Join-Path $mql5 "Experts") -Recurse -Force
 
             # The EA's own edition line (see the comment above this step). Read
@@ -235,11 +235,11 @@ jobs:
 
             # A binary left from the previous edition would be collected as if
             # this edition had produced it.
-            Get-ChildItem -Path (Join-Path $mql5 "Indicators\TickChart"), (Join-Path $mql5 "Experts") `
+            Get-ChildItem -Path (Join-Path $mql5 "Indicators\Tick Chart"), (Join-Path $mql5 "Experts") `
               -Recurse -Include *.ex5, *.ex4 -ErrorAction SilentlyContinue | Remove-Item -Force
 
-            $expected = (Get-ChildItem -Path "Indicators\TickChart", "Experts" -Recurse -Include *.mq5, *.mq4).Count
-            $staged = (Get-ChildItem -Path (Join-Path $mql5 "Indicators\TickChart"), (Join-Path $mql5 "Experts") `
+            $expected = (Get-ChildItem -Path "Indicators\Tick Chart", "Experts" -Recurse -Include *.mq5, *.mq4).Count
+            $staged = (Get-ChildItem -Path (Join-Path $mql5 "Indicators\Tick Chart"), (Join-Path $mql5 "Experts") `
               -Recurse -Include *.mq5, *.mq4).Count
             Write-Host "Staged $staged of $expected source file(s)."
             if ($staged -ne $expected) {
@@ -247,7 +247,7 @@ jobs:
             }
 
             # --- compile -----------------------------------------------------
-            foreach ($target in @("Experts", "Indicators\TickChart")) {
+            foreach ($target in @("Experts", "Indicators\Tick Chart")) {
               $dir = Join-Path $mql5 $target
               $log = Join-Path $PWD ("compile-$name-" + ($target -replace '[\\/]', '-') + ".log")
 
@@ -341,11 +341,11 @@ jobs:
             }
 
             # --- collect -----------------------------------------------------
-            New-Item -ItemType Directory -Path "$out\$name\Experts", "$out\$name\Indicators\TickChart" -Force | Out-Null
+            New-Item -ItemType Directory -Path "$out\$name\Experts", "$out\$name\Indicators\Tick Chart" -Force | Out-Null
             Get-ChildItem -Path (Join-Path $mql5 "Experts") -Filter *.ex5 -Recurse |
               Copy-Item -Destination "$out\$name\Experts" -Force
-            Get-ChildItem -Path (Join-Path $mql5 "Indicators\TickChart") -Filter *.ex5 -Recurse |
-              Copy-Item -Destination "$out\$name\Indicators\TickChart" -Force
+            Get-ChildItem -Path (Join-Path $mql5 "Indicators\Tick Chart") -Filter *.ex5 -Recurse |
+              Copy-Item -Destination "$out\$name\Indicators\Tick Chart" -Force
 
             # The packaging step takes each edition's sources from here, so the
             # CustomBarConfig.mqh in a release archive is the one its binaries
@@ -436,7 +436,7 @@ jobs:
             # The define as compiled, not as committed.
             cp "compiled/$edition/CustomBarConfig.mqh" "$dir/Include/AZ-INVEST/CustomBarConfig.mqh"
             cp -R "compiled/$edition/Experts/." "$dir/Experts/"
-            cp -R "compiled/$edition/Indicators/TickChart/." "$dir/Indicators/TickChart/"
+            cp -R "compiled/$edition/Indicators/Tick Chart/." "$dir/Indicators/Tick Chart/"
 
             # An archive with no binaries, or whose config does not match the
             # edition it claims, would look fine and mislead whoever downloads
@@ -508,7 +508,7 @@ jobs:
             echo
             echo "## Build"
             echo
-            echo "Every source under \`Experts/\` and \`Indicators/TickChart/\` was compiled by MetaEditor in CI for this release, once per edition, with any error or warning failing the build. Each archive ships the \`CustomBarConfig.mqh\` its own binaries were compiled from, so recompiling gives you what was shipped."
+            echo "Every source under \`Experts/\` and \`Indicators/Tick Chart/\` was compiled by MetaEditor in CI for this release, once per edition, with any error or warning failing the build. Each archive ships the \`CustomBarConfig.mqh\` its own binaries were compiled from, so recompiling gives you what was shipped."
           } > release-notes.md
           cat release-notes.md
 
