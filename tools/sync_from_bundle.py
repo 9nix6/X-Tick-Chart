@@ -41,7 +41,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 BUNDLE_REPO = "9nix6/Median-and-Turbo-Renko-indicator-bundle"
-BUNDLE_COMMIT = "1aac91ddc8ce08f58c869cec52176abbbe78fa66"
+BUNDLE_COMMIT = "69bcc9e6a6437dbf7aa0d7a77d40069cd8d6e02c"
 
 # Everything that differs between the sibling repositories is in this block.
 PRODUCT = {
@@ -75,6 +75,7 @@ VERBATIM = [
     SDK + "TradingChecks.mqh",
     SDK + "HistoryHandler.mqh",
     SDK + "IndicatorAccess.mqh",
+    "Include/AZ-INVEST/ChartOwnership.mqh",
     "Include/Double.mqh",
     "Include/smoothalgorithms.mqh",
     "Include/IncOnRingBuffer/cadxonringbuffer.mqh",
@@ -124,19 +125,6 @@ SHIM_PATCHES = [
         "generated notice",
         "\n//#define DEVELOPER_VERSION\n",
         "\n{notice}\n//#define DEVELOPER_VERSION\n",
-    ),
-    # An instance created by iCustom() has no chart of its own: ChartID() is the
-    # caller's chart while _Symbol/_Period are the indicator's. The unguarded
-    # reload below would switch the caller's chart. The installer ships this guard.
-    (
-        "chart-ownership include",
-        "#include <AZ-INVEST/SDK/" + PRODUCT["client_header"] + ">\n",
-        "#include <AZ-INVEST/ChartOwnership.mqh>\n#include <AZ-INVEST/SDK/" + PRODUCT["client_header"] + ">\n",
-    ),
-    (
-        "guarded reload",
-        "ChartSetSymbolPeriod(ChartID(), _Symbol, _Period); // try to force reload",
-        "ReloadChartIfOwn(ChartID(), _Symbol, _Period); // try to force reload",
     ),
     # The bundle's class declares OnDeinit() and never defines it, which only
     # compiles while nobody calls it. This product's header has always defined

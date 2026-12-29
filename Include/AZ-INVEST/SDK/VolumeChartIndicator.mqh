@@ -6,12 +6,12 @@ input bool UseOnTickChart = true; // Use this indicator with TickChart handle
 
 //
 // GENERATED FILE -- do not edit by hand.
-// Source: 9nix6/Median-and-Turbo-Renko-indicator-bundle @ 1aac91ddc8ce08f58c869cec52176abbbe78fa66
+// Source: 9nix6/Median-and-Turbo-Renko-indicator-bundle @ 69bcc9e6a6437dbf7aa0d7a77d40069cd8d6e02c
 //         Include/AZ-INVEST/SDK/MedianRenkoIndicator.mqh
 // Regenerate with: python3 tools/sync_from_bundle.py   (see that file for what differs and why)
 //
 //#define DEVELOPER_VERSION
-#include <AZ-INVEST/ChartOwnership.mqh>
+#include <AZ-INVEST/ChartOwnership.mqh>  // never act on a chart this instance does not own
 #include <AZ-INVEST/SDK/VolumeBarChart.mqh>
 
 class VolumeChartIndicator
